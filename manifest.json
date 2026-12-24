@@ -1,12 +1,17 @@
 {
+  "id": "/",
   "name": "ETUGI Hữu Thịnh | Quản lý",
-  "short_name": "ETUGI Quản lý",
+  "short_name": "ETUGI",
+  "lang": "vi",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0b1f4b",
-  "theme_color": "#0b1f4b",
+  "orientation": "any",
+  "background_color": "#13213f",
+  "theme_color": "#13213f",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "icon-192.png?v=28", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png?v=28", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png?v=28", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

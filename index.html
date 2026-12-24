@@ -4,20 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b1f4b">
+<meta name="theme-color" content="#13213f">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ETUGI Quản lý">
+<meta name="apple-mobile-web-app-title" content="ETUGI">
 <title>ETUGI Hữu Thịnh | Quản lý</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json?v=28">
+<link rel="icon" href="icon-tab.png?v=28">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=28">
 <style>
-  html,body{margin:0;height:100%;background:#0b1f4b}
+  html,body{margin:0;height:100%;background:#13213f}
   iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
 <!-- Link Web app của Apps Script. Nếu triển khai lại với link mới, thay link ở dòng dưới. -->
 <iframe src="https://script.google.com/macros/s/AKfycbyOcKzGHy0bcTNdLX8vNUSNKo1-71T8C7B6LfrsQF0Ku-ewI38_7JGmu8F1NK9AhUQY/exec" title="ETUGI Hữu Thịnh | Quản lý" allow="clipboard-write"></iframe>
+<script>
+/* Giữ thẻ đăng nhập cho app, vì iPhone hay xoá bộ nhớ của trang nằm trong khung.
+   Chỉ trả lời khung của chính app này, và chỉ khi trang vỏ được mở trực tiếp. */
+(function () {
+  var K = 'etg_the', khung = document.querySelector('iframe');
+  function cuaMinh(w) { for (var i = 0; w && i < 6; i++) { if (w === khung.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (window.top !== window || !d || d.etugi !== 1 || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !cuaMinh(e.source)) return;
+    try {
+      if (d.viec === 'luu') { if (typeof d.the === 'string' && d.the && d.the.length < 300) localStorage.setItem(K, d.the); else localStorage.removeItem(K); }
+      if (d.viec === 'lay') e.source.postMessage({ etugi: 1, the: localStorage.getItem(K) || '' }, e.origin);
+    } catch (x) { if (d.viec === 'lay') e.source.postMessage({ etugi: 1, the: '' }, e.origin); }
+  });
+})();
+</script>
 </body>
 </html>
